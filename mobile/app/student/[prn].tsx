@@ -130,7 +130,7 @@ export default function StudentDetailsScreen() {
           </View>
 
           <Text style={styles.name}>{student.name}</Text>
-
+          <Text style={styles.name}>{student.serialNo}</Text>
           <Text style={styles.prn}>
             PRN: {student.prn}
           </Text>
@@ -146,6 +146,7 @@ export default function StudentDetailsScreen() {
         </Text>
 
         <View style={styles.detailsCard}>
+          <Detail label="Serial No." value={student.serialNo} />
           <Detail label="Full name" value={student.name} />
           <Detail label="PRN" value={student.prn} />
           <Detail label="Course" value={student.courseName} />
@@ -163,7 +164,7 @@ function Detail({
   last,
 }: {
   label: string;
-  value: string | null;
+  value: string |number | null;
   last?: boolean;
 }) {
   return (
